@@ -72,8 +72,10 @@ def naive_downcast(model_instance):
 ## Downcasting inherited models that use django-model-utils inheritance manager
 ~~~
 def inheritancemanager_downcast(model_instance):
-    """Downcasts a model instance that is part of a model with objects
+    """
+    Downcasts a model instance that is part of a model with objects
     set to inheritancemanager as defined in django-model-utils
-    https://github.com/carljm/django-model-utils#inheritancemanager."""
+    https://github.com/carljm/django-model-utils#inheritancemanager.
+    """
     return model_instance.__class__.objects.get_subclass(id=model_instance.id)
 ~~~
